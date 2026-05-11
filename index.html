@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Sensibilidade FF</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f0f13;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1c1c24;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        h2 { color: #ff4655; margin-bottom: 20px; }
+        label { display: block; margin: 10px 0 5px; text-align: left; font-size: 14px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            background: #2a2a35;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff4655;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #ff2b3d; }
+        .result {
+            margin-top: 20px;
+            background: #2a2a35;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            text-align: left;
+        }
+        .sensi-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #444;
+            padding: 5px 0;
+        }
+        .sensi-item span { color: #00ff00; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sensi Generator 🎯</h2>
+    
+    <label>DPI do Celular (Padrão é ~360):</label>
+    <input type="number" id="dpi" placeholder="Ex: 411, 600, 800" value="411">
+
+    <label>Estilo de Jogo:</label>
+    <select id="estilo">
+        <option value="1">Equilibrado (Geral)</option>
+        <option value="0.9">Mais Pesada (Precisão)</option>
+        <option value="1.1">Mais Leve (Movimentação)</option>
+    </select>
+
+    <button onclick="gerarSensi()">GERAR SENSIBILIDADE</button>
+
+    <div id="result" class="result">
+        <div class="sensi-item">Geral: <span id="v-geral">0</span></div>
+        <div class="sensi-item">Ponto Vermelho: <span id="v-red">0</span></div>
+        <div class="sensi-item">Mira 2x: <span id="v-2x">0</span></div>
+        <div class="sensi-item">Mira 4x: <span id="v-4x">0</span></div>
+        <div class="sensi-item">Mira AWM: <span id="v-awm">0</span></div>
+        <p style="font-size: 12px; color: #aaa; margin-top: 10px;">Dica: Se a mira passar da cabeça, diminua a Geral em 2 pontos.</p>
+    </div>
+</div>
+
+<script>
+    function gerarSensi() {
+        const dpi = document.getElementById('dpi').value;
+        const estilo = document.getElementById('estilo').value;
+        
+        // Lógica baseada na DPI: Quanto maior a DPI, menor a sensibilidade in-game
+        // para evitar que a mira "trema" ou passe muito da cabeça.
+        let base = (dpi > 600) ? 85 : 94;
+        
+        const geral = Math.min(100, Math.round(base * estilo));
+        const redDot = Math.min(100, Math.round((geral * 0.95)));
+        const mira2x = Math.min(100, Math.round((geral * 0.92)));
+        const mira4x = Math.min(100, Math.round((geral * 0.90)));
+        const awm = Math.round(Math.random() * (50 - 20) + 20);
+
+        document.getElementById('v-geral').innerText = geral;
+        document.getElementById('v-red').innerText = redDot;
+        document.getElementById('v-2x').innerText = mira2x;
+        document.getElementById('v-4x').innerText = mira4x;
+        document.getElementById('v-awm').innerText = awm;
+
+        document.getElementById('result').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
